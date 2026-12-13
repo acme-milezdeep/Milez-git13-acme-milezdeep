@@ -1,0 +1,24 @@
+version: 2.1
+
+orbs:
+  python: circleci/python@2.1.1
+
+jobs:
+  build-and-test:
+    docker:
+      - image: cimg/python:3.12
+    resource_class: medium
+    parallelism: 2
+    steps:
+      - checkout
+      - python/install-packages:
+          pkg-manager: pip
+          cache-version: v1
+      - run:
+          name: Run tests
+          command: circleci testsuite run "ci tests" --runner=pytest
+
+workflows:
+  ci:
+    jobs:
+      - build-and-test
